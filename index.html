@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Knapsack Adventure Game</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Rules Screen -->
+  <div id="rulesScreen" class="screen active">
+    <div class="overlay">
+      <h1>Treasure Expedition</h1>
+      <p>
+        Welcome Explorer! 🧭<br><br>
+        You must pack treasures into your backpack wisely.<br>
+        Each item has a <b>value</b> and a <b>weight</b>.<br><br>
+        <b>Goal:</b> Maximize value without exceeding backpack capacity.<br><br>
+        At the end, we’ll compare your result with the <b>optimal knapsack solution</b>.  
+      </p>
+      <button onclick="goToLevels()">Start Adventure</button>
+    </div>
+  </div>
+
+  <!-- Level Selection -->
+  <div id="levelScreen" class="screen">
+    <div class="overlay">
+      <h2>Choose Your Expedition Level</h2>
+      <p><b>Easy:</b> Small backpack, few items.<br>
+         <b>Medium:</b> Moderate backpack, more items.<br>
+         <b>Hard:</b> Large backpack, trickier choices.</p>
+      <div class="level-buttons">
+        <button onclick="startGame('forest')">🌳 Forest</button>
+        <button onclick="startGame('cave')">🕳️ Cave</button>
+        <button onclick="startGame('volcano')">🌋 Volcano</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="gameScreen" class="screen">
+    <h2 id="levelTitle"></h2>
+    <div class="game-container">
+      <div id="itemsContainer" class="items"></div>
+      <div class="backpack-area">
+        <h3>Your Backpack 🎒</h3>
+        <div id="backpack"></div>
+        <p id="capacityInfo"></p>
+        <div class="controls">
+          <button onclick="undoLast()">Undo</button>
+          <button onclick="restartGame()">Restart</button>
+          <button onclick="finishGame()">Finish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="resultScreen" class="screen">
+    <h2>Results</h2>
+    <p id="playerResult"></p>
+    <p id="optimalResult"></p>
+    <button onclick="restartAll()">Play Again</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
